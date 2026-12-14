@@ -1,0 +1,6 @@
+const menu=document.querySelector('#menu'),links=document.querySelector('#links');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));document.querySelector('#year').textContent=new Date().getFullYear();const BUSINESS_EMAIL='YOUR_EMAIL@example.com';const form=document.querySelector('#contactForm');if(form){form.addEventListener('submit',e=>{e.preventDefault();const status=document.querySelector('#status');if(!form.checkValidity()){form.reportValidity();status.textContent='Please complete the required fields and enter a valid email.';return;}if(BUSINESS_EMAIL==='YOUR_EMAIL@example.com'){status.textContent='Business owner: configure BUSINESS_EMAIL in script.js before publishing.';return;}const d=new FormData(form);const subject='Nuru AI Advisory: '+d.get('interest');const body=`Name: ${d.get('name')}
+Organisation: ${d.get('org')}
+Email: ${d.get('email')}
+Interest: ${d.get('interest')}
+
+Message: ${d.get('message')}`;location.href='mailto:'+BUSINESS_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);status.textContent='Your email application should open. Please review and send the message there.';});}
